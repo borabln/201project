@@ -1,7 +1,8 @@
+// Iptal edilen biletin kaydini tutan sinif
 public class CancellationRecord {
-    private int ticketId;
-    private String customerName;
-    private long cancellationTime;
+    private int ticketId;       // iptal edilen bilet no
+    private String customerName; // musteri adi
+    private long cancellationTime; // iptal zamani
 
     public CancellationRecord(int ticketId, String customerName, long cancellationTime) {
         this.ticketId = ticketId;
