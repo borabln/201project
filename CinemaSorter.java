@@ -1,4 +1,6 @@
+// Biletleri seans saatine gore siralamak icin Merge Sort sinifi
 public class CinemaSorter {
+    // Orijinal diziyi bozmamak icin kopya uzerinde siralama yapiyorum
     public static Ticket[] sortByShowTime(Ticket[] tickets) {
         if (tickets == null || tickets.length <= 1) return tickets;
         Ticket[] copy = new Ticket[tickets.length];
@@ -7,6 +9,7 @@ public class CinemaSorter {
         return copy;
     }
 
+    // Diziyi ortadan bolup ozyineli siralama
     private static void mergeSort(Ticket[] arr, int left, int right) {
         if (left >= right) return;
         int mid = left + (right - left) / 2;
@@ -15,6 +18,7 @@ public class CinemaSorter {
         merge(arr, left, mid, right);
     }
 
+    // Iki sirali parcayi HH:mm sirasini koruyarak birlestirme
     private static void merge(Ticket[] arr, int left, int mid, int right) {
         int n1 = mid - left + 1, n2 = right - mid;
         Ticket[] lArr = new Ticket[n1], rArr = new Ticket[n2];
