@@ -1,7 +1,8 @@
+// Koltuk bekleyen musterinin istek bilgisi
 public class SeatRequest {
-    private int customerId;
-    private String movieName;
-    private long requestTime;
+    private int customerId;  // musteri no
+    private String movieName;  // istedigi film
+    private long requestTime;  // sira zamani
 
     public SeatRequest(int customerId, String movieName, long requestTime) {
         this.customerId = customerId;
