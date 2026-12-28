@@ -1,3 +1,4 @@
+// Bekleme sirasi icin FIFO mantigiyla calisan kuyruk
 public class SeatQueue {
     private static class Node {
         SeatRequest data;
@@ -5,10 +6,11 @@ public class SeatQueue {
         Node(SeatRequest data) { this.data = data; }
     }
 
-    private Node front;
-    private Node rear;
+    private Node front; // ilk cikacak kisi
+    private Node rear;  // son eklenen kisi
     private int count;
 
+    // Kuyrugun sonuna yeni istek ekleme
     public void enqueue(SeatRequest request) {
         if (request == null) return;
         Node node = new Node(request);
@@ -17,6 +19,7 @@ public class SeatQueue {
         count++;
     }
 
+    // Siradaki ilk musteriyi cikarip isleme alma
     public SeatRequest dequeue() {
         if (front == null) return null;
         SeatRequest removed = front.data;
