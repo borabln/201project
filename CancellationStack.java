@@ -1,3 +1,4 @@
+// Iptal gecmisi icin LIFO (son giren ilk cikar) yigin yapisi
 public class CancellationStack {
     private static class Node {
         CancellationRecord data;
@@ -5,9 +6,10 @@ public class CancellationStack {
         Node(CancellationRecord data) { this.data = data; }
     }
 
-    private Node top;
+    private Node top; // en son iptal edilen kayit
     private int count;
 
+    // Yeni iptali yiginin tepesine ekleme
     public void push(CancellationRecord record) {
         if (record == null) return;
         Node node = new Node(record);
@@ -16,6 +18,7 @@ public class CancellationStack {
         count++;
     }
 
+    // En son iptali cikarip dondurme
     public CancellationRecord pop() {
         if (top == null) return null;
         CancellationRecord removed = top.data;
@@ -24,6 +27,7 @@ public class CancellationStack {
         return removed;
     }
 
+    // En ustteki iptale silmeden bakma
     public CancellationRecord peek() { return (top == null) ? null : top.data; }
     public boolean isEmpty() { return top == null; }
     public int size() { return count; }
