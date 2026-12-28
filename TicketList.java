@@ -1,14 +1,17 @@
+// Aktif biletleri bagli listede tutan sinif (java.util kullanmadan)
 public class TicketList {
+    // Her bilet icin sonraki dugumu gosteren ic sinif
     private static class Node {
         Ticket data;
         Node next;
         Node(Ticket data) { this.data = data; }
     }
 
-    private Node head;
-    private Node tail;
+    private Node head; // listenin basi
+    private Node tail; // sona O(1) ekleme icin son dugum
     private int size;
 
+    // Yeni bileti listenin sonuna ekliyorum
     public void addTicket(Ticket t) {
         if (t == null) return;
         Node node = new Node(t);
@@ -17,6 +20,7 @@ public class TicketList {
         size++;
     }
 
+    // ID'ye gore bileti bulup listeden siliyorum
     public boolean removeTicket(int id) {
         Node curr = head, prev = null;
         while (curr != null) {
@@ -33,6 +37,7 @@ public class TicketList {
         return false;
     }
 
+    // ID ile bilet arama
     public Ticket findTicket(int id) {
         Node curr = head;
         while (curr != null) {
@@ -42,6 +47,7 @@ public class TicketList {
         return null;
     }
 
+    // Aktif biletleri ekrana basma
     public void printList() {
         if (head == null) { System.out.println("  (No active tickets)"); return; }
         Node curr = head;
@@ -50,6 +56,7 @@ public class TicketList {
 
     public int getSize() { return size; }
 
+    // Siralama sinifina vermek icin listeyi diziye ceviriyorum
     public Ticket[] toArray() {
         Ticket[] arr = new Ticket[size];
         Node curr = head;
