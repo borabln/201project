@@ -1,3 +1,4 @@
+// Task 1-4 senaryolarini sirayla test eden giris sinifi
 public class Main {
     public static void main(String[] args) {
         runTask1();
@@ -6,6 +7,7 @@ public class Main {
         runTask4();
     }
 
+    // Bagli liste ekleme, silme ve arama testi
     private static void runTask1() {
         System.out.println("=== TASK 1: TICKET RESERVATION LIST ===");
         TicketList list = new TicketList();
@@ -20,6 +22,7 @@ public class Main {
         System.out.println();
     }
 
+    // Bekleme kuyrugu FIFO testi
     private static void runTask2() {
         System.out.println("=== TASK 2: SEAT WAITING QUEUE ===");
         SeatQueue queue = new SeatQueue();
@@ -32,6 +35,7 @@ public class Main {
         System.out.println();
     }
 
+    // Iptal yigini LIFO testi
     private static void runTask3() {
         System.out.println("=== TASK 3: CANCELLED TICKET STACK ===");
         CancellationStack stack = new CancellationStack();
@@ -47,6 +51,7 @@ public class Main {
         System.out.println();
     }
 
+    // Tum sistemin entegrasyon ve siralama testi
     private static void runTask4() {
         System.out.println("=== TASK 4: INTEGRATED CINEMA SYSTEM ===");
         CinemaSystem system = new CinemaSystem();
